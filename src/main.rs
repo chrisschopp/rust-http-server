@@ -31,14 +31,18 @@ fn handle_connection(mut stream: TcpStream) {
     println!("accepted new connection");
     // create buffered reader/writer
     let mut reader = BufReader::new(&stream);
-    // let writer = BufWriter::new(&stream);
-
     // read data efficiently
     let mut line = String::new();
     let len = reader.read_line(&mut line);
+    parse_line(&line);
 
-    dbg!(line.to_string());
     // let response = format!("{PROTOCOL} 200 OK{CRLF}{CRLF}");
     let response = format!("{PROTOCOL} 404 Not Found{CRLF}{CRLF}");
     let _n_bytes = stream.write(response.as_bytes());
+}
+
+fn parse_line(line: &str) {
+    let (mut header, remainder) = line.split_once('/').unwrap();
+    header = header.trim_end();
+    dbg!(remainder);
 }
