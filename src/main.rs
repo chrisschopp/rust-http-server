@@ -31,8 +31,8 @@ fn handle_connection(mut stream: TcpStream) {
     let len = reader.read_line(&mut line);
     let request_target = parse_line(&line);
     let response = match request_target.as_str() {
-        "/" => format!("{PROTOCOL} 404 Not Found{CRLF}{CRLF}"),
-        _ => format!("{PROTOCOL} 200 OK{CRLF}{CRLF}"),
+        "/" => format!("{PROTOCOL} 200 OK{CRLF}{CRLF}"),
+        _ => format!("{PROTOCOL} 404 Not Found{CRLF}{CRLF}"),
     };
     let _n_bytes = stream.write(response.as_bytes());
 }
