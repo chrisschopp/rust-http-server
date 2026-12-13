@@ -40,6 +40,6 @@ fn parse_line(line: &str) {
     let (mut header, mut remainder) = line.split_once('/').unwrap();
     header = header.trim_end();
     let (mut request_target, mut remainder) = remainder.split_once(PROTOCOL).unwrap();
-    request_target = request_target.trim_end();
+    let request_target = String::from("/") + request_target.trim_end();
     dbg!(request_target);
 }
