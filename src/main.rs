@@ -9,6 +9,7 @@ const CRLF: &str = "\r\n";
 
 enum StatusCode {
     OK = 200,
+    NOT_FOUND = 404,
 }
 
 fn main() {
@@ -29,14 +30,15 @@ fn main() {
 fn handle_connection(mut stream: TcpStream) {
     println!("accepted new connection");
     // create buffered reader/writer
-    let mut reader = BufReader::new(stream.try_clone()?);
+    let mut reader = BufReader::new(&stream);
     // let writer = BufWriter::new(&stream);
 
     // read data efficiently
     let mut line = String::new();
     let len = reader.read_line(&mut line);
 
-    // dbg!(request.unwrap().to_string());
-    let response = format!("{PROTOCOL} 200 OK{CRLF}{CRLF}");
+    dbg!(line.to_string());
+    // let response = format!("{PROTOCOL} 200 OK{CRLF}{CRLF}");
+    let response = format!("{PROTOCOL} 404 Not Found{CRLF}{CRLF}");
     let _n_bytes = stream.write(response.as_bytes());
 }
