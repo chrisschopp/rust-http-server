@@ -7,11 +7,6 @@ use std::{
 const PROTOCOL: &str = "HTTP/1.1";
 const CRLF: &str = "\r\n";
 
-enum StatusCode {
-    OK = 200,
-    NOT_FOUND = 404,
-}
-
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:4221").unwrap();
 
@@ -42,7 +37,9 @@ fn handle_connection(mut stream: TcpStream) {
 }
 
 fn parse_line(line: &str) {
-    let (mut header, remainder) = line.split_once('/').unwrap();
+    let (mut header, mut remainder) = line.split_once('/').unwrap();
     header = header.trim_end();
-    dbg!(remainder);
+    let (mut request_target, mut remainder) = remainder.split_once(PROTOCOL).unwrap();
+    request_target = request_target.trim_end();
+    dbg!(request_target);
 }
