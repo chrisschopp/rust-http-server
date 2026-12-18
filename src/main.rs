@@ -1,3 +1,4 @@
+use constcat::concat;
 #[allow(unused_imports)]
 use std::{
     io::{BufRead, BufReader, BufWriter, Read, Write},
@@ -6,6 +7,8 @@ use std::{
 
 const PROTOCOL: &str = "HTTP/1.1";
 const CRLF: &str = "\r\n";
+const CONTENT_TYPE: &str = concat!("Content-Type: text/plain", CRLF);
+const CONTENT_LENGTH: &str = "Content-Length: ";
 
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:4221").unwrap();
@@ -41,10 +44,11 @@ fn get_response(line: &str) -> String {
     header = header.trim_end();
     dbg!(header);
     let (mut request_target, mut remainder) = remainder.split_once(PROTOCOL).unwrap();
-    request_target = request_target.split_once("/").expect("Expected /").0;
+    let (request_target, mut body) = request_target.split_once("/").expect("Expected /");
+    body = body.trim();
     dbg!(&request_target);
     let response = match request_target {
-        "echo" => echo(&request_target),
+        "echo" => echo(&body),
         _ => request_target.to_string(),
     };
     dbg!(&response);
@@ -52,6 +56,9 @@ fn get_response(line: &str) -> String {
 }
 
 fn echo(body: &str) -> String {
-    let response = String::from(PROTOCOL) + " 200 OK" + body;
+    dbg!(&body);
+    let status_line = String::from(PROTOCOL) + " 200 OK" + CRLF;
+    let headers = CONTENT_TYPE.to_owned() + CONTENT_LENGTH + &body.len().to_string() + CRLF;
+    let response = status_line + &headers + CRLF + body;
     response
 }
