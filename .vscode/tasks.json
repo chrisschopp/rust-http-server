@@ -11,7 +11,9 @@
 			"icon": {
 				"color": "terminal.ansiRed",
 				"id": "circuit-board"
-			}
+			},
+			"presentation": {"group": "dev", "panel": "dedicated"}
+			// curl -i -X GET 127.0.0.1:4221/echo/abc
 		}
 	]
 }

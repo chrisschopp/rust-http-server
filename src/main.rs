@@ -29,19 +29,28 @@ fn handle_connection(mut stream: TcpStream) {
     // read data efficiently
     let mut line = String::new();
     let len = reader.read_line(&mut line);
-    let request_target = parse_line(&line);
-    let response = match request_target.as_str() {
+    let response = match get_response(&line).as_str() {
         "/" => format!("{PROTOCOL} 200 OK{CRLF}{CRLF}"),
         _ => format!("{PROTOCOL} 404 Not Found{CRLF}{CRLF}"),
     };
     let _n_bytes = stream.write(response.as_bytes());
 }
 
-fn parse_line(line: &str) -> String {
+fn get_response(line: &str) -> String {
     let (mut header, mut remainder) = line.split_once('/').unwrap();
     header = header.trim_end();
     let (mut request_target, mut remainder) = remainder.split_once(PROTOCOL).unwrap();
-    let request_target = String::from("/") + request_target.trim_end();
     dbg!(&request_target);
-    request_target
+    let request_target = String::from("/") + request_target.trim_end();
+    let response = match request_target.as_str() {
+        "echo" => echo(&request_target),
+        _ => request_target,
+    };
+    dbg!(&response);
+    response
+}
+
+fn echo(body: &str) -> String {
+    let response = String::from(PROTOCOL) + " 200 OK" + body;
+    response
 }
