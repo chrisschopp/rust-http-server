@@ -12,7 +12,9 @@
 				"color": "terminal.ansiRed",
 				"id": "circuit-board"
 			},
-			"presentation": {"group": "dev", "panel": "dedicated"}
+			"presentation": {"group": "dev", "panel": "dedicated"},
+			"isBackground": false,
+			"runOptions": {"instanceLimit": 1}
 			// curl -i -X GET 127.0.0.1:4221/echo/abc
 		}
 	]
